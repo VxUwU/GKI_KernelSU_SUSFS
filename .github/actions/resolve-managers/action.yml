@@ -184,9 +184,10 @@ runs:
               resolve_stock "${mc:-${INPUT_BAKASU_COMMIT:-}}" bakasu_commit https://github.com/Baka-SU/BakaSU.git main
               ;;
             sukisu-ultra)
-              owner="SukiSU-Ultra"; repo="SukiSU-Ultra"; wf="build-manager.yml"
-              branch="main"; want="Manager,Spoofed-Manager"
-              resolve_stock "${mc:-${INPUT_SUKISU_ULTRA_COMMIT:-}}" sukisu_ultra_commit https://github.com/SukiSU-Ultra/SukiSU-Ultra.git main
+              # CUSTOM: SukiSU Nova custom build uses its own manager APK;
+              # upstream manager CI runs are not looked up.
+              REC=""
+              return 0
               ;;
             finasu)
               owner="LyraVoid"; repo="FinaSU"; wf="build-manager.yml"
@@ -245,7 +246,7 @@ runs:
           KernelSU-Next) resolve_one next; LIST=$(jq -c -n '[inputs]' <<< "$REC") ;;
           KernelSU) resolve_one kernelsu; LIST=$(jq -c -n '[inputs]' <<< "$REC") ;;
           BakaSU) resolve_one bakasu; LIST=$(jq -c -n '[inputs]' <<< "$REC") ;;
-          SukiSU-Ultra) resolve_one sukisu-ultra; LIST=$(jq -c -n '[inputs]' <<< "$REC") ;;
+          SukiSU-Nova) REC=""; LIST='[]' ;;
           KowSU) resolve_one kowsu; LIST=$(jq -c -n '[inputs]' <<< "$REC") ;;
           FinaSU) resolve_one finasu; LIST=$(jq -c -n '[inputs]' <<< "$REC") ;;
           *) echo "Skipping manager resolution (no root flavor / none)." >&2 ;;

@@ -13,4 +13,10 @@ runs:
       working-directory: ${{ github.workspace }}/kernel
       run: |
         set -euo pipefail
-        python3 "${GITHUB_WORKSPACE}/.github/scripts/trim_sukisu_managers.py" SukiSU-Ultra
+        python3 "${GITHUB_WORKSPACE}/.github/scripts/trim_sukisu_managers.py" SukiSU-Nova
+        # CUSTOM (com.vxuwu.notes): trust only our own manager certificate
+        sed -i 's/947ae944f3de4ed4c21a7e4f7953ecf351bfa2b36239da37a34111ad29993eef/4a7e07b7d04d64d379964003035b0f79c21c01ca1a6df8fa40f7e5edf251bfe3/' SukiSU-Nova/kernel/manager/apk_sign.c
+        sed -i 's/{ 0x35c,/{ 0x364,/' SukiSU-Nova/kernel/manager/apk_sign.c
+        sed -i 's|^KSU_PACKAGE_NAME ?= .*|KSU_PACKAGE_NAME ?= com.vxuwu.notes|' SukiSU-Nova/kernel/Makefile
+        printf '\n# CUSTOM: keep KSU_VERSION equal to the custom manager versionCode (35000)\nKSU_VERSION := 35000\n' >> SukiSU-Nova/kernel/Makefile
+        grep -n '0x364\|com.vxuwu.notes' SukiSU-Nova/kernel/manager/apk_sign.c SukiSU-Nova/kernel/Makefile
